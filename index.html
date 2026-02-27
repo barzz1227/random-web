@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web random by barzz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0f0f0f;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .spin-animation {
+            animation: spin 0.5s ease-in-out;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.8); }
+        }
+        
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+        
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen bg-grid relative">
+    <!-- Background Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style="animation-delay: 2s"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 container mx-auto px-4 py-8">
+        <nav class="flex justify-between items-center mb-12">
+            <div class="text-2xl font-bold gradient-text">RANDOM.HUB by barzz</div>
+            <div class="flex gap-4 text-sm text-gray-400">
+                <span id="clock" class="font-mono"></span>
+            </div>
+        </nav>
+        
+        <div class="text-center mb-16 floating">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">
+                <span class="gradient-text">Random</span> Generator
+            </h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                Kumpulan tool generator acak untuk kebutuhan Anda. Dari angka, warna, password, hingga keputusan hidup!
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 container mx-auto px-4 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Random Number Generator -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-xl">🔢</div>
+                    <h3 class="text-xl font-semibold">Angka Random</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex gap-2">
+                        <input type="number" id="numMin" placeholder="Min" value="1" class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-center focus:outline-none focus:border-purple-500">
+                        <input type="number" id="numMax" placeholder="Max" value="100" class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-center focus:outline-none focus:border-purple-500">
+                    </div>
+                    <button onclick="generateNumber()" class="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg font-semibold hover:opacity-90 transition pulse-glow">
+                        Generate Angka
+                    </button>
+                    <div id="numberResult" class="text-4xl font-bold text-center py-4 text-purple-400 min-h-[60px]">-</div>
+                </div>
+            </div>
+
+            <!-- Random Color Generator -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-500 to-orange-500 flex items-center justify-center text-xl">🎨</div>
+                    <h3 class="text-xl font-semibold">Warna Random</h3>
+                </div>
+                <div class="space-y-4">
+                    <div id="colorPreview" class="w-full h-32 rounded-xl border-2 border-white/20 transition-all duration-500 flex items-center justify-center">
+                        <span class="text-black/50 font-bold text-lg mix-blend-difference">Preview</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="generateColor()" class="flex-1 py-3 bg-gradient-to-r from-pink-600 to-orange-600 rounded-lg font-semibold hover:opacity-90 transition">
+                            Warna Baru
+                        </button>
+                        <button onclick="copyColor()" class="px-4 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition" title="Copy HEX">
+                            📋
+                        </button>
+                    </div>
+                    <div id="colorCode" class="text-center font-mono text-lg text-pink-400">#------</div>
+                </div>
+            </div>
+
+            <!-- Password Generator -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-xl">🔐</div>
+                    <h3 class="text-xl font-semibold">Password Kuat</h3>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                        <span>Panjang: <span id="passLengthVal">12</span></span>
+                        <input type="range" id="passLength" min="6" max="32" value="12" oninput="updatePassLength(this.value)" class="w-32">
+                    </div>
+                    <div class="flex gap-2 text-xs">
+                        <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="useUpper" checked class="accent-green-500"> ABC
+                        </label>
+                        <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="useLower" checked class="accent-green-500"> abc
+                        </label>
+                        <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="useNumber" checked class="accent-green-500"> 123
+                        </label>
+                        <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="useSymbol" checked class="accent-green-500"> !@#
+                        </label>
+                    </div>
+                    <button onclick="generatePassword()" class="w-full py-3 bg-gradient-to-r from-green-600 to-teal-600 rounded-lg font-semibold hover:opacity-90 transition">
+                        Generate Password
+                    </button>
+                    <div class="relative">
+                        <input type="text" id="passwordResult" readonly class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-center font-mono text-sm text-green-400 focus:outline-none" value="Klik Generate">
+                        <button onclick="copyPassword()" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs bg-white/10 px-2 py-1 rounded hover:bg-white/20">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yes/No Decision -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-red-500 flex items-center justify-center text-xl">🎱</div>
+                    <h3 class="text-xl font-semibold">Keputusan Ya/Tidak</h3>
+                </div>
+                <div class="space-y-4 text-center">
+                    <div id="decisionResult" class="text-6xl mb-4">🤔</div>
+                    <button onclick="makeDecision()" class="w-full py-4 bg-gradient-to-r from-yellow-600 to-red-600 rounded-lg font-bold text-lg hover:opacity-90 transition transform hover:scale-105">
+                        Tanya Magic 8-Ball
+                    </button>
+                    <p class="text-xs text-gray-500">Klik untuk mendapatkan jawaban dari alam semesta</p>
+                </div>
+            </div>
+
+            <!-- Random Quote -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-xl">💭</div>
+                    <h3 class="text-xl font-semibold">Kata Bijak Random</h3>
+                </div>
+                <div class="space-y-4">
+                    <div id="quoteText" class="text-lg italic text-gray-300 min-h-[80px] flex items-center justify-center text-center">
+                        "Klik tombol di bawah untuk inspirasi..."
+                    </div>
+                    <div id="quoteAuthor" class="text-right text-sm text-indigo-400 font-semibold"></div>
+                    <button onclick="generateQuote()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg font-semibold hover:opacity-90 transition">
+                        Quotes Baru
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dice Roller -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center text-xl">🎲</div>
+                    <h3 class="text-xl font-semibold">Lempar Dadu</h3>
+                </div>
+                <div class="space-y-4 text-center">
+                    <div class="flex justify-center gap-4 mb-4">
+                        <div id="dice1" class="w-16 h-16 bg-white rounded-lg flex items-center justify-center text-4xl shadow-lg transition-transform">🎲</div>
+                        <div id="dice2" class="w-16 h-16 bg-white rounded-lg flex items-center justify-center text-4xl shadow-lg transition-transform">🎲</div>
+                    </div>
+                    <div class="text-2xl font-bold text-red-400 mb-2">
+                        Total: <span id="diceTotal">0</span>
+                    </div>
+                    <button onclick="rollDice()" class="w-full py-3 bg-gradient-to-r from-red-600 to-pink-600 rounded-lg font-semibold hover:opacity-90 transition">
+                        Lempar Dadu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Name Generator -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl">👤</div>
+                    <h3 class="text-xl font-semibold">Nama Random</h3>
+                </div>
+                <div class="space-y-4">
+                    <select id="nameType" class="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 focus:outline-none focus:border-cyan-500">
+                        <option value="fantasy">Fantasy Name</option>
+                        <option value="tech">Tech Name</option>
+                        <option value="funny">Funny Name</option>
+                        <option value="elf">Elf Name</option>
+                    </select>
+                    <button onclick="generateName()" class="w-full py-3 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-lg font-semibold hover:opacity-90 transition">
+                        Generate Nama
+                    </button>
+                    <div id="nameResult" class="text-2xl font-bold text-center text-cyan-400 py-2">-</div>
+                </div>
+            </div>
+
+            <!-- Coin Flip -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-xl">🪙</div>
+                    <h3 class="text-xl font-semibold">Lempar Koin</h3>
+                </div>
+                <div class="space-y-4 text-center">
+                    <div id="coinResult" class="text-8xl mb-4 transition-transform duration-500">🪙</div>
+                    <button onclick="flipCoin()" class="w-full py-3 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg font-semibold hover:opacity-90 transition">
+                        Lempar Koin
+                    </button>
+                    <div id="coinText" class="text-lg font-bold text-yellow-400">-</div>
+                </div>
+            </div>
+
+            <!-- Random Date/Fact -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-xl">📅</div>
+                    <h3 class="text-xl font-semibold">Fakta Hari Ini</h3>
+                </div>
+                <div class="space-y-4">
+                    <div class="text-center">
+                        <div class="text-3xl mb-2" id="todayIcon">📆</div>
+                        <div class="text-lg font-semibold text-purple-400" id="todayDate"></div>
+                    </div>
+                    <div id="todayFact" class="text-sm text-gray-300 text-center min-h-[60px] p-3 bg-white/5 rounded-lg">
+                        Klik untuk melihat fakta menarik tentang hari ini...
+                    </div>
+                    <button onclick="showTodayFact()" class="w-full py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg font-semibold hover:opacity-90 transition">
+                        Fakta Random
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- History Section -->
+        <div class="mt-12 glass-card rounded-2xl p-6 max-w-2xl mx-auto">
+            <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                <span>📜</span> Riwayat Generate
+            </h3>
+            <div id="historyList" class="space-y-2 max-h-40 overflow-y-auto text-sm">
+                <div class="text-gray-500 text-center italic">Belum ada riwayat...</div>
+            </div>
+            <button onclick="clearHistory()" class="mt-4 text-xs text-red-400 hover:text-red-300 underline">Hapus Riwayat</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-8 text-gray-500 text-sm">
+        <p>Made with ✨ oleh Random Hub</p>
+    </footer>
+
+    <script>
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('id-ID');
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // History
+        let history = [];
+        
+        function addToHistory(type, result) {
+            const time = new Date().toLocaleTimeString('id-ID');
+            history.unshift({ type, result, time });
+            if (history.length > 10) history.pop();
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const container = document.getElementById('historyList');
+            if (history.length === 0) {
+                container.innerHTML = '<div class="text-gray-500 text-center italic">Belum ada riwayat...</div>';
+                return;
+            }
+            container.innerHTML = history.map(h => `
+                <div class="flex justify-between items-center p-2 bg-white/5 rounded hover:bg-white/10 transition">
+                    <span class="text-gray-400">[${h.time}]</span>
+                    <span class="font-semibold text-purple-400">${h.type}:</span>
+                    <span class="text-white truncate max-w-[200px]">${h.result}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            history = [];
+            updateHistoryDisplay();
+        }
+
+        // 1. Random Number
+        function generateNumber() {
+            const min = parseInt(document.getElementById('numMin').value) || 1;
+            const max = parseInt(document.getElementById('numMax').value) || 100;
+            const result = Math.floor(Math.random() * (max - min + 1)) + min;
+            
+            const el = document.getElementById('numberResult');
+            el.style.transform = 'scale(0.5)';
+            el.style.opacity = '0';
+            
+            setTimeout(() => {
+                el.textContent = result;
+                el.style.transform = 'scale(1)';
+                el.style.opacity = '1';
+                addToHistory('Angka', `${min}-${max}: ${result}`);
+            }, 200);
+        }
+
+        // 2. Random Color
+        function generateColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            
+            const preview = document.getElementById('colorPreview');
+            const code = document.getElementById('colorCode');
+            
+            preview.style.backgroundColor = color;
+            preview.style.boxShadow = `0 0 30px ${color}40`;
+            code.textContent = color;
+            addToHistory('Warna', color);
+        }
+
+        function copyColor() {
+            const color = document.getElementById('colorCode').textContent;
+            if (color !== '#------') {
+                navigator.clipboard.writeText(color);
+                alert('Warna disalin: ' + color);
+            }
+        }
+
+        // 3. Password Generator
+        function updatePassLength(val) {
+            document.getElementById('passLengthVal').textContent = val;
+        }
+
+        function generatePassword() {
+            const length = parseInt(document.getElementById('passLength').value);
+            const useUpper = document.getElementById('useUpper').checked;
+            const useLower = document.getElementById('useLower').checked;
+            const useNumber = document.getElementById('useNumber').checked;
+            const useSymbol = document.getElementById('useSymbol').checked;
+            
+            let chars = '';
+            if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (useLower) chars += 'abcdefghijklmnopqrstuvwxyz';
+            if (useNumber) chars += '0123456789';
+            if (useSymbol) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            if (chars === '') {
+                alert('Pilih minimal satu opsi karakter!');
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            document.getElementById('passwordResult').value = password;
+            addToHistory('Password', 'Generated (hidden)');
+        }
+
+        function copyPassword() {
+            const pass = document.getElementById('passwordResult').value;
+            if (pass && pass !== 'Klik Generate') {
+                navigator.clipboard.writeText(pass);
+                alert('Password disalin!');
+            }
+        }
+
+        // 4. Decision Maker
+        const decisions = [
+            { text: 'YA!', emoji: '✅', color: 'text-green-400' },
+            { text: 'TIDAK!', emoji: '❌', color: 'text-red-400' },
+            { text: 'MUNGKIN', emoji: '🤷', color: 'text-yellow-400' },
+            { text: 'COBA LAGI', emoji: '🔄', color: 'text-blue-400' },
+            { text: 'PASTI!', emoji: '⭐', color: 'text-purple-400' },
+            { text: 'JANGAN', emoji: '🚫', color: 'text-orange-400' }
+        ];
+
+        function makeDecision() {
+            const result = decisions[Math.floor(Math.random() * decisions.length)];
+            const el = document.getElementById('decisionResult');
+            
+            el.style.transform = 'scale(0) rotate(180deg)';
+            
+            setTimeout(() => {
+                el.textContent = result.emoji;
+                el.className = `text-6xl mb-4 ${result.color} transition-all duration-500`;
+                el.style.transform = 'scale(1) rotate(0deg)';
+                addToHistory('Keputusan', result.text);
+            }, 300);
+        }
+
+        // 5. Quotes
+        const quotes = [
+            { text: "Hidup ini seperti sepeda, untuk menjaga keseimbangan Anda harus tetap bergerak.", author: "Albert Einstein" },
+            { text: "Jadilah perubahan yang ingin Anda lihat di dunia.", author: "Mahatma Gandhi" },
+            { text: "Tidak ada yang mustahil, kata itu sendiri berkata 'Saya mungkin' (I'm possible).", author: "Audrey Hepburn" },
+            { text: "Kesuksesan adalah perjalanan, bukan tujuan.", author: "Ben Sweetland" },
+            { text: "Jangan menunggu kesempatan sempurna, ambil kesempatan itu dan sempurnakan.", author: "George S. Patton" },
+            { text: "Kegagalan adalah bumbu sukses.", author: "Truman Capote" },
+            { text: "Bermimpilah besar dan berani gagal.", author: "Norman Vaughan" },
+            { text: "Satu-satunya cara untuk melakukan pekerjaan besar adalah mencintai apa yang Anda lakukan.", author: "Steve Jobs" }
+        ];
+
+        function generateQuote() {
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `- ${quote.author}`;
+            addToHistory('Quotes', quote.author);
+        }
+
+        // 6. Dice Roller
+        const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        
+        function rollDice() {
+            const dice1 = document.getElementById('dice1');
+            const dice2 = document.getElementById('dice2');
+            
+            let rolls = 0;
+            const interval = setInterval(() => {
+                const r1 = Math.floor(Math.random() * 6);
+                const r2 = Math.floor(Math.random() * 6);
+                dice1.textContent = diceFaces[r1];
+                dice2.textContent = diceFaces[r2];
+                dice1.style.transform = `rotate(${Math.random() * 360}deg)`;
+                dice2.style.transform = `rotate(${Math.random() * 360}deg)`;
+                rolls++;
+                
+                if (rolls > 10) {
+                    clearInterval(interval);
+                    const final1 = Math.floor(Math.random() * 6) + 1;
+                    const final2 = Math.floor(Math.random() * 6) + 1;
+                    dice1.textContent = diceFaces[final1 - 1];
+                    dice2.textContent = diceFaces[final2 - 1];
+                    dice1.style.transform = 'rotate(0deg)';
+                    dice2.style.transform = 'rotate(0deg)';
+                    document.getElementById('diceTotal').textContent = final1 + final2;
+                    addToHistory('Dadu', `${final1} + ${final2} = ${final1 + final2}`);
+                }
+            }, 100);
+        }
+
+        // 7. Name Generator
+        const nameParts = {
+            fantasy: {
+                first: ['Aldric', 'Seraphina', 'Thorne', 'Lyra', 'Draven', 'Celeste', 'Ragnar', 'Isolde'],
+                last: ['Shadowbane', 'Starwhisper', 'Ironheart', 'Moonshadow', 'Stormborn', 'Dawnbringer']
+            },
+            tech: {
+                first: ['Neo', 'Cyber', 'Data', 'Pixel', 'Code', 'Byte', 'Chip', 'Node'],
+                last: ['Runner', 'Surge', 'Flux', 'Drive', 'Stream', 'Link', 'Core', 'Grid']
+            },
+            funny: {
+                first: ['Bambang', 'Sukijan', 'Paijo', 'Nunung', 'Tukul', 'Mak', 'Bang', 'Mbak'],
+                last: ['Geledek', 'Ketawa', 'Goyang', 'Heboh', 'Kocak', 'Ngakak', 'Canda', 'Receh']
+            },
+            elf: {
+                first: ['Legolas', 'Arwen', 'Thranduil', 'Galadriel', 'Elrond', 'Tauriel', 'Celeborn', 'Elenya'],
+                last: ['Greenleaf', 'Evenstar', 'Silverhair', 'Moonbeam', 'Stargazer', 'Woodsinger']
+            }
+        };
+
+        function generateName() {
+            const type = document.getElementById('nameType').value;
+            const first = nameParts[type].first[Math.floor(Math.random() * nameParts[type].first.length)];
+            const last = nameParts[type].last[Math.floor(Math.random() * nameParts[type].last.length)];
+            const fullName = `${first} ${last}`;
+            
+            document.getElementById('nameResult').textContent = fullName;
+            addToHistory('Nama', fullName);
+        }
+
+        // 8. Coin Flip
+        function flipCoin() {
+            const coin = document.getElementById('coinResult');
+            const text = document.getElementById('coinText');
+            
+            coin.style.transform = 'rotateY(0deg)';
+            let flips = 0;
+            
+            const interval = setInterval(() => {
+                coin.style.transform = `rotateY(${flips * 180}deg)`;
+                flips++;
+                
+                if (flips > 10) {
+                    clearInterval(interval);
+                    const isHeads = Math.random() < 0.5;
+                    coin.textContent = isHeads ? '👑' : '🦅';
+                    text.textContent = isHeads ? 'HEADS (Depan)' : 'TAILS (Belakang)';
+                    text.className = isHeads ? 'text-lg font-bold text-yellow-400' : 'text-lg font-bold text-gray-400';
+                    addToHistory('Koin', isHeads ? 'Heads' : 'Tails');
+                }
+            }, 100);
+        }
+
+        // 9. Today Fact
+        const facts = [
+            "Hari ini adalah hari yang sempurna untuk memulai sesuatu yang baru!",
+            "Tahukah Anda? Rata-rata orang tertawa sekitar 17 kali sehari.",
+            "Hari ini, planet Bumi telah berputar lebih dari 4 miliar tahun.",
+            "Ada lebih dari 7.000 bahasa yang digunakan di dunia saat ini.",
+            "Otak manusia menghasilkan listrik cukup untuk menyalakan bola lampu kecil.",
+            "Setiap hari, Anda menghasilkan sekitar 1-2 liter air liur.",
+            "Tahukah Anda? Madu tidak pernah basi.",
+            "Hari ini adalah milik Anda untuk ditaklukkan!"
+        ];
+
+        function showTodayFact() {
+            const fact = facts[Math.floor(Math.random() * facts.length)];
+            document.getElementById('todayFact').textContent = fact;
+            
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('todayDate').textContent = now.toLocaleDateString('id-ID', options);
+            addToHistory('Fakta', 'Generated');
+        }
+
+        // Initialize
+        showTodayFact();
+    </script>
+</body>
+</html>
